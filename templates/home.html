@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cafeteria Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Welcome to Our Cafeteria!</h1>
+    <p>Explore our delicious menu and place your order online.</p>
+    <a href="{{ url_for('register') }}"><button>Register</button></a>
+    <a href="{{ url_for('login') }}"><button>Login</button></a>
+    <a href="{{ url_for('cart') }}"><button>Logout</button></a>
+</div>
+
+</body>
+</html>

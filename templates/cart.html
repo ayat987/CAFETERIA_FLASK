@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h2 {
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        img {
+            border-radius: 4px;
+        }
+        button, a.button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+        button:hover, a.button:hover {
+            background-color: #218838;
+        }
+        .empty-cart {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 1.2em;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<h2>My Cart</h2>
+
+{% if cart %}
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Image</th>
+        <th>Action</th>
+    </tr>
+    {% for pid, item in cart.items() %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.category }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>${{ item.price * item.quantity }}</td>
+        <td><img src="{{ url_for('static', filename='images/' ~ item.image.split('/')[-1]) }}" width="50"></td>
+        <td>
+            <a class="button" href="{{ url_for('remove_from_cart', product_id=item.id) }}">Remove</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p style="text-align: right; font-weight: bold; margin-top: 20px;">
+    Total: ${{ total_price }}
+</p>
+
+<form action="{{ url_for('checkout') }}" method="POST" style="text-align: right;">
+    <button type="submit">Checkout</button>
+</form>
+
+{% else %}
+<p class="empty-cart">Your cart is empty!</p>
+{% endif %}
+
+</body>
+</html>
